@@ -19,7 +19,6 @@ settings:
     PRODUCT_BUNDLE_IDENTIFIER: md.thomas.openoura
     TARGETED_DEVICE_FAMILY: "1"   # iPhone only (no iPad multitasking orientation reqs)
     CODE_SIGN_STYLE: Automatic
-    CODE_SIGN_ENTITLEMENTS: OuraApp.entitlements
     DEVELOPMENT_TEAM: "BQ6Z84B8L5"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
