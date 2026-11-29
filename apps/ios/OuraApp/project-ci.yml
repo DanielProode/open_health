@@ -62,7 +62,6 @@ targets:
       - path: ../generated/oura_core.swift
       - path: Assets.xcassets
     dependencies:
-      - sdk: HealthKit.framework
       - framework: ../OuraCore.xcframework
         embed: false
 
