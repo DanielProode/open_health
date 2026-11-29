@@ -35,7 +35,6 @@ settings:
     PRODUCT_BUNDLE_IDENTIFIER: md.thomas.openoura
     TARGETED_DEVICE_FAMILY: "1"   # iPhone only (no iPad multitasking orientation reqs)
     CODE_SIGN_STYLE: Automatic
-    CODE_SIGN_ENTITLEMENTS: OuraApp.entitlements
     DEVELOPMENT_TEAM: "BQ6Z84B8L5"
     # Xcode's current project recommendations. There are no target shell-script
     # phases, so sandboxing is safe; generated symbols are opt-in conveniences
