@@ -120,6 +120,7 @@ targets:
       - path: ../../../oura.db
         buildPhase: resources
     dependencies:
+      - sdk: HealthKit.framework
       # Rust core (static lib in an xcframework) — link, don't embed
       - framework: ../OuraCore.xcframework
         embed: false
