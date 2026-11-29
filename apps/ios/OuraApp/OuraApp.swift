@@ -1024,7 +1024,6 @@ struct RootView: View {
                     if full.error == nil {
                         s = full
                         SummaryCache.save(full)
-                        HealthExport.shared.push(full)
                     } else if s == nil { s = full }
                     modelProgress.report(generation, full.error == nil ? nil : "Couldn’t refresh data.")
                 } else { modelProgress.report(generation, "Analysis paused") }
