@@ -32,10 +32,9 @@ settings:
   base:
     MARKETING_VERSION: "0.1.2"
     CURRENT_PROJECT_VERSION: "42"
-    PRODUCT_BUNDLE_IDENTIFIER: md.thomas.openoura
+    PRODUCT_BUNDLE_IDENTIFIER: com.danielproode.openoura
     TARGETED_DEVICE_FAMILY: "1"   # iPhone only (no iPad multitasking orientation reqs)
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: "BQ6Z84B8L5"
     # Xcode's current project recommendations. There are no target shell-script
     # phases, so sandboxing is safe; generated symbols are opt-in conveniences
     # and do not change the existing asset/string lookup APIs.
