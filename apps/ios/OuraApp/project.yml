@@ -99,7 +99,6 @@ targets:
       - path: CrashCatch.c
       - path: CrashCatch.h
       - path: Diagnostics.swift
-      - path: HealthExport.swift
       - path: ../generated/oura_core.swift
       - path: Assets.xcassets
       # bundled models + data (gitignored local files). oura.db is temporary until the
@@ -120,7 +119,6 @@ targets:
       - path: ../../../oura.db
         buildPhase: resources
     dependencies:
-      - sdk: HealthKit.framework
       # Rust core (static lib in an xcframework) — link, don't embed
       - framework: ../OuraCore.xcframework
         embed: false
