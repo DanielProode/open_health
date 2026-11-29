@@ -97,7 +97,6 @@ struct ProfileSettingsView: View {
     @State private var profile: EditableProfile
     @State private var importing = false
     @State private var message: String?
-    @ObservedObject private var health = HealthExport.shared
     let onSaved: () -> Void
 
     init(profile: Profile?, onSaved: @escaping () -> Void) {
