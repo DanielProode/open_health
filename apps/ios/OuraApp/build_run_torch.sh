@@ -45,7 +45,7 @@ xcrun -sdk iphonesimulator swiftc -O \
     "$APPDIR/BLETransport.swift" "$APPDIR/RingSync.swift" "$APPDIR/ProfileSettings.swift" \
     "$APPDIR/EventStore.swift" "$APPDIR/ModelCache.swift" "$APPDIR/ModelProgress.swift" \
     "$APPDIR/SleepStaging.swift" "$APPDIR/IbiCorrection.swift" "$APPDIR/CvaModel.swift" "$APPDIR/ActivityModel.swift" "$APPDIR/IllnessModel.swift" \
-    "$APPDIR/Diagnostics.swift" "$APPDIR/HealthExport.swift" "$APPDIR/DayExport.swift" "$APPDIR/WorkCoordinator.swift" \
+    "$APPDIR/Diagnostics.swift" "$APPDIR/DayExport.swift" "$APPDIR/WorkCoordinator.swift" \
     "$APPDIR/HeartRate.swift" "$APPDIR/RawData.swift" "$APPDIR/ResearchExport.swift" "$BUILD/TorchBridge.o" "$BUILD/CrashCatch.o" "$BUILD/NssaOps.o" \
     -L "$XCF" -loura_core \
     -lc++ -lsqlite3 \

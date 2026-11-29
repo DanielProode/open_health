@@ -958,7 +958,6 @@ struct RootView: View {
         if canPublish && result.error == nil {
             s = result.summary
             SummaryCache.save(result.summary)
-            HealthExport.shared.push(result.summary)
         }
         if generation == loadGeneration {
             isRefreshingSummary = false

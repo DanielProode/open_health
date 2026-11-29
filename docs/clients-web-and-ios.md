@@ -194,10 +194,6 @@ has no `illness`) and the ring-clock warnings (`clock.warnings`). Still iOS-only
   Cache entries bind their mapped window, so a changed bedtime end cannot reuse cells
   from the old interval. Saved NSSA summaries can satisfy the automatic plan; older
   SleepNet summaries cannot substitute for NSSA.
-- **Apple Health HRV export** uses the RMSSD type on iOS 27 and later. On older
-  systems, ring RMSSD remains visible in the app rather than being mislabeled as
-  SDNN. Reconciliation removes only this exporter's legacy `openoura.hrv.*` SDNN
-  records, using existing authorization; it requests no new SDNN access.
 - **Sleep score + breathing rate** (`nights[].sleep_score`, `breath_rate`).
 - **Skin temperature / latest HR vitals and trend pages**, **hourly heart rate**
   (`hourly_hr` is FFI-only; no `/api` endpoint yet).
@@ -223,10 +219,7 @@ has no `illness`) and the ring-clock warnings (`clock.warnings`). Still iOS-only
   has no matching label yet.
 
 - **Advanced & debugging**: on-ring feature toggles (`/api/feature`) and the per-type
-  event stream. Profile editing is now native on iOS, including optional Apple Health
-  import for date of birth, biological sex, height, and weight, plus optional export
-  of workouts (add/remove as detections change), sleep stages, heart rate, RMSSD HRV (iOS 27+),
-  resting HR, steps, calories, and distance.
+  event stream. Profile editing is native on iOS.
 - **Polysomnograph crosshair**: web has a hover crosshair; iOS uses a touch scrubber
   (drag across the lanes) — same idea, adapted to the input.
 - **DNA explorer** (`/dna`): reads genome `*.vcf.gz` files and scores single-SNP **traits**
@@ -384,7 +377,7 @@ Unanalysed ring epochs are `0` (unknown), never wake. Both clients leave gaps an
 withhold complete-night metrics/scores/debt for partial staging. The summary exports
 `staging_source`, `staging_coverage_pct`, `staging_complete` and `captured_unix`.
 iOS uses `stages_full` for calculations; `stages` remains the compact preview.
-Apple Health skips unknown epochs. Web motion uses timestamped `series_t.motion` bars, with `series.motion_time` as a legacy fallback. iOS uses `series.motion_time` (normalized
+Web motion uses timestamped `series_t.motion` bars, with `series.motion_time` as a legacy fallback. iOS uses `series.motion_time` (normalized
 positions), rendered as discrete measurements without interpolation.
 
 SleepNet output timestamps are retained on both paths and mapped onto the bedtime

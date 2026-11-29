@@ -25,7 +25,7 @@ than inferring a cause from a missing termination callback.
   at a time. The workspace is removed after completion/cancellation or replaced
   on the next run after a kill. CVA selection keeps the existing last 4,000
   segments while bounding construction memory. Illness and CVA inference results
-  are cached; old generations cannot publish UI or enqueue HealthKit exports.
+  are cached.
 - Successful summary caches now also preserve workouts and illness results.
 
 The changed upstream storage crate is vendored for a reproducible review build.

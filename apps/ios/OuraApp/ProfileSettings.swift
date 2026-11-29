@@ -1,5 +1,4 @@
 import SwiftUI
-import HealthKit
 
 private struct EditableProfile {
     var sex: String
@@ -30,72 +29,9 @@ private enum ProfileStore {
     }
 }
 
-private struct HealthProfile {
-    var sex: String?
-    var age: Double?
-    var heightCm: Double?
-    var weightKg: Double?
-}
-
-private enum HealthProfileImporter {
-    static func load(completion: @escaping (Result<HealthProfile, Error>) -> Void) {
-        guard HKHealthStore.isHealthDataAvailable() else {
-            completion(.failure(NSError(domain: "open_oura", code: 1,
-                                        userInfo: [NSLocalizedDescriptionKey: "Apple Health is unavailable on this device."])))
-            return
-        }
-        let store = HKHealthStore()
-        let dob = HKObjectType.characteristicType(forIdentifier: .dateOfBirth)!
-        let biologicalSex = HKObjectType.characteristicType(forIdentifier: .biologicalSex)!
-        let height = HKObjectType.quantityType(forIdentifier: .height)!
-        let mass = HKObjectType.quantityType(forIdentifier: .bodyMass)!
-        let read: Set<HKObjectType> = [dob, biologicalSex, height, mass]
-        store.requestAuthorization(toShare: [], read: read) { granted, error in
-            if let error { DispatchQueue.main.async { completion(.failure(error)) }; return }
-            guard granted else {
-                let e = NSError(domain: "open_oura", code: 2,
-                                userInfo: [NSLocalizedDescriptionKey: "Apple Health access was not granted."])
-                DispatchQueue.main.async { completion(.failure(e)) }
-                return
-            }
-
-            var result = HealthProfile()
-            if let birth = try? store.dateOfBirthComponents().date {
-                result.age = Double(Calendar.current.dateComponents([.year], from: birth, to: Date()).year ?? 0)
-            }
-            if let value = try? store.biologicalSex().biologicalSex {
-                switch value {
-                case .female: result.sex = "F"
-                case .male: result.sex = "M"
-                case .other: result.sex = "O"
-                default: break
-                }
-            }
-
-            let group = DispatchGroup()
-            func latest(_ type: HKQuantityType, unit: HKUnit, assign: @escaping (Double) -> Void) {
-                group.enter()
-                let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
-                let query = HKSampleQuery(sampleType: type, predicate: nil, limit: 1,
-                                          sortDescriptors: [sort]) { _, samples, _ in
-                    if let sample = samples?.first as? HKQuantitySample {
-                        assign(sample.quantity.doubleValue(for: unit))
-                    }
-                    group.leave()
-                }
-                store.execute(query)
-            }
-            latest(height, unit: .meterUnit(with: .centi)) { result.heightCm = $0 }
-            latest(mass, unit: .gramUnit(with: .kilo)) { result.weightKg = $0 }
-            group.notify(queue: .main) { completion(.success(result)) }
-        }
-    }
-}
-
 struct ProfileSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var profile: EditableProfile
-    @State private var importing = false
     @State private var message: String?
     let onSaved: () -> Void
 
@@ -127,51 +63,7 @@ struct ProfileSettingsView: View {
                     Text("Stored only on this iPhone and used by the cardiovascular and activity calculations.")
                 }
 
-                Section {
-                    Button {
-                        importing = true; message = nil
-                        HealthProfileImporter.load { result in
-                            importing = false
-                            switch result {
-                            case .success(let health):
-                                if let v = health.sex { profile.sex = v }
-                                if let v = health.age, v > 0 { profile.age = v }
-                                if let v = health.heightCm { profile.heightCm = v }
-                                if let v = health.weightKg { profile.weightKg = v }
-                                message = "Imported available values from Apple Health."
-                            case .failure(let error): message = error.localizedDescription
-                            }
-                        }
-                    } label: {
-                        HStack {
-                            Label("Import from Apple Health", systemImage: "heart.text.square")
-                            Spacer()
-                            if importing { ProgressView() }
-                        }
-                    }
-                    .disabled(importing)
-                    if let message { Text(message).font(.footnote).foregroundStyle(Obs.ink2) }
-                }
-
-                Section {
-                    Toggle("Write ring data to Apple Health", isOn: Binding(
-                        get: { health.enabled },
-                        set: { health.setEnabled($0, summary: SummaryCache.load()) }
-                    ))
-                    if !health.status.isEmpty {
-                        Text(health.status).font(.footnote).foregroundStyle(Obs.ink2)
-                    }
-                    if health.enabled {
-                        Button("Remove Open Oura samples from Health") {
-                            health.removeExportedSamples()
-                        }
-                        .foregroundStyle(Obs.bad)
-                    }
-                } header: {
-                    Text("Apple Health")
-                } footer: {
-                    Text("Exports workouts (and removes ones the ring no longer detects), sleep stages, heart rate, HRV, resting HR, steps, active calories, and distance. Data stays on this iPhone.")
-                }
+                if let message { Text(message).font(.footnote).foregroundStyle(Obs.ink2) }
             }
             .scrollContentBackground(.hidden)
             .background(Obs.canvas.ignoresSafeArea())

@@ -85,6 +85,6 @@ The fixtures are synthetic. Personal ring data stays local.
 ## Still unconfirmed without an official export
 
 - **Exact bedtime.** Accounts with stateless bedtime detection derive the period differently, and our ring-time → UTC conversion is `RingClock`, not the parser's `TimeMapping`. A shift of one second or more can move the floor30 grid by one epoch.
-- **Profile.** Age and BMI buckets of 5 and sex must equal the Oura account profile. Ours is `profile.json` or HealthKit.
+- **Profile.** Age and BMI buckets of 5 and sex must equal the Oura account profile. Ours is `profile.json`.
 - **`exp`.** The softmax was checked against the host libm, not bionic's `exp`. This can only flip an argmax on an exact tie.
 - **ecore slot rounding.** ecore's re-grid places phase i at round30(bedtimeStart_s + 30·i). When the start's sub-30 s offset is ≥ 15 s, the stored string might shift by one slot. This was not disassembled to the end.
